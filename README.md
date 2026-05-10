@@ -8,7 +8,7 @@ Chainforge is a full-stack personal habit tracker built with the MERN stack (Mon
 
 ## About the project
 
-Chainforge was built as a portfolio project to demonstrate end-to-end MERN development — from database schema design to authenticated REST APIs to a React UI with real state management. Every feature was scoped deliberately to keep the codebase lean while covering the talking points that matter in a junior-to-mid developer interview: auth flows, relational data models, custom business logic, aggregated data for charts, and a responsive React frontend.
+Chainforge was built as a portfolio project to demonstrate end-to-end MERN development — from database schema design to authenticated REST APIs to a React UI with real state management. Every feature was scoped deliberately to keep the codebase lean : auth flows, relational data models, custom business logic, aggregated data for charts, and a responsive React frontend.
 
 The name comes from the idea of a "chain" — each day you complete a habit, you add another link. The goal is not to break the chain.
 
