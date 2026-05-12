@@ -133,24 +133,3 @@ router.post('/', async (req, res) => {
     res.status(500).json({ message: 'Failed to log completion' });
   }
 });
-
-// DELETE /api/completions/:habitId/today
-// Uncheck a habit for today
-router.delete('/:habitId/today', async (req, res) => {
-  try {
-    const today = todayString();
-    const result = await Completion.findOneAndDelete({
-      habitId: req.params.habitId,
-      userId: req.user.id,
-      date: today,
-    });
-
-    if (!result) return res.status(404).json({ message: 'No completion found for today' });
-
-    res.json({ message: 'Completion removed' });
-  } catch (err) {
-    res.status(500).json({ message: 'Failed to remove completion' });
-  }
-});
-
-module.exports = router;
