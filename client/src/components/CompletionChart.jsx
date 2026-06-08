@@ -64,21 +64,3 @@ function CompletionChart({ chartData }) {
     </div>
   );
 }
-export default CompletionChart;
-JSEOF
-
-cat > /home/claude/chainforge/client/src/components/CompletionChart.module.css << 'EOF'
-.card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:1.25rem; }
-.cardHeader { display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem; }
-.title { font-size:14px; font-weight:600; color:var(--text); }
-.toggles { display:flex; gap:4px; background:var(--bg); border:1px solid var(--border); border-radius:7px; padding:3px; }
-.toggle { padding:4px 10px; border-radius:5px; border:none; background:transparent; font-size:12px; font-weight:500; font-family:var(--mono); color:var(--text-muted); transition:all 0.15s; }
-.toggle:hover { color:var(--text); }
-.toggleActive { background:var(--bg-card) !important; color:var(--text) !important; box-shadow:0 1px 3px rgba(0,0,0,0.3); }
-.tooltip { background:var(--bg-card); border:1px solid var(--border-light); border-radius:8px; padding:10px 14px; box-shadow:var(--shadow-lg); }
-.tooltipDate { font-size:12px; color:var(--text-muted); font-family:var(--mono); margin-bottom:4px; }
-.tooltipValue { font-size:15px; font-weight:600; color:var(--accent); margin-bottom:2px; }
-.tooltipSub { font-size:12px; color:var(--text-muted); }
-.empty { display:flex; align-items:center; justify-content:center; height:180px; font-size:13px; color:var(--text-dim); }
-EOF
-echo "CompletionChart done"
