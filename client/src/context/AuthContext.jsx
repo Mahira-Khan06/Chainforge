@@ -7,9 +7,8 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // On mount: restore session from stored token
   useEffect(() => {
-    const restoreSession = async () => {
+    const restore = async () => {
       const token = localStorage.getItem('cf_token');
       if (!token) { setLoading(false); return; }
       try {
@@ -22,7 +21,7 @@ export function AuthProvider({ children }) {
         setLoading(false);
       }
     };
-    restoreSession();
+    restore();
   }, []);
 
   const login = useCallback(async ({ email, password }) => {
