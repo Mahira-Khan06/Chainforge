@@ -2,8 +2,6 @@ import { useState, useEffect, useCallback } from 'react';
 import { getHabits, createHabit, updateHabit, deleteHabit } from '../api/habits';
 import { getToday, logCompletion, removeCompletion } from '../api/completions';
 
-// useHabits — encapsulates all habit data fetching and mutation logic.
-// Components just call the returned functions; they don't touch the API directly.
 function useHabits() {
   const [habits, setHabits] = useState([]);
   const [completedIds, setCompletedIds] = useState([]);
@@ -28,39 +26,32 @@ function useHabits() {
 
   const addHabit = useCallback(async ({ name, emoji }) => {
     const newHabit = await createHabit({ name, emoji });
-    setHabits(prev => [...prev, newHabit]);
+    setHabits((prev) => [...prev, newHabit]);
     return newHabit;
   }, []);
 
   const editHabit = useCallback(async (id, fields) => {
     const updated = await updateHabit(id, fields);
-    setHabits(prev => prev.map(h => h._id === id ? { ...h, ...updated } : h));
+    setHabits((prev) => prev.map((h) => h._id === id ? { ...h, ...updated } : h));
     return updated;
   }, []);
 
   const removeHabit = useCallback(async (id) => {
     await deleteHabit(id);
-    setHabits(prev => prev.filter(h => h._id !== id));
-    setCompletedIds(prev => prev.filter(cid => cid !== id));
+    setHabits((prev) => prev.filter((h) => h._id !== id));
+    setCompletedIds((prev) => prev.filter((c) => c !== id));
   }, []);
 
   const toggleCompletion = useCallback(async (habitId) => {
     const isCompleted = completedIds.includes(habitId);
-    // Optimistic update — update UI immediately, roll back on error
     if (isCompleted) {
-      setCompletedIds(prev => prev.filter(id => id !== habitId));
-      try {
-        await removeCompletion(habitId);
-      } catch {
-        setCompletedIds(prev => [...prev, habitId]); // rollback
-      }
+      setCompletedIds((prev) => prev.filter((id) => id !== habitId));
+      try { await removeCompletion(habitId); }
+      catch { setCompletedIds((prev) => [...prev, habitId]); }
     } else {
-      setCompletedIds(prev => [...prev, habitId]);
-      try {
-        await logCompletion(habitId);
-      } catch {
-        setCompletedIds(prev => prev.filter(id => id !== habitId)); // rollback
-      }
+      setCompletedIds((prev) => [...prev, habitId]);
+      try { await logCompletion(habitId); }
+      catch { setCompletedIds((prev) => prev.filter((id) => id !== habitId)); }
     }
   }, [completedIds]);
 
