@@ -12,18 +12,17 @@ const completionSchema = new mongoose.Schema(
       ref: 'User',
       required: true,
     },
-    // Stored as a plain "YYYY-MM-DD" string — deliberately avoids timezone issues.
-    // Querying "did user complete this today" is just a string equality check.
+    // Stored as "YYYY-MM-DD" string — avoids timezone issues
     date: {
       type: String,
       required: true,
-      match: [/^\d{4}-\d{2}-\d{2}$/, 'Date must be in YYYY-MM-DD format'],
+      match: [/^\d{4}-\d{2}-\d{2}$/, 'Date must be YYYY-MM-DD'],
     },
   },
   { timestamps: true }
 );
 
-// Enforce: one completion per habit per day per user
+// One completion per habit per user per day — enforced at DB level
 completionSchema.index({ habitId: 1, userId: 1, date: 1 }, { unique: true });
 
 module.exports = mongoose.model('Completion', completionSchema);
