@@ -6,30 +6,26 @@ import styles from './Auth.module.css';
 function Register() {
   const navigate = useNavigate();
   const { register } = useAuth();
-
   const [form, setForm] = useState({ name: '', email: '', password: '' });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
-    setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
+    setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
     if (error) setError('');
   };
 
   const validate = () => {
     if (!form.name.trim()) return 'Name is required';
     if (!form.email) return 'Email is required';
-    if (!/\S+@\S+\.\S+/.test(form.email)) return 'Please enter a valid email';
-    if (!form.password) return 'Password is required';
     if (form.password.length < 6) return 'Password must be at least 6 characters';
     return null;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const validationError = validate();
-    if (validationError) { setError(validationError); return; }
-
+    const err = validate();
+    if (err) { setError(err); return; }
     try {
       setLoading(true);
       setError('');
@@ -47,80 +43,39 @@ function Register() {
       <div className={styles.authCard}>
         <div className={styles.brand}>
           <span className={styles.brandIcon}>🔗</span>
-          <h1 className={styles.brandName}>Chainforge</h1>
+          <span className={styles.brandName}>Chainforge</span>
         </div>
-
         <div className={styles.header}>
-          <h2 className={styles.title}>Create account</h2>
-          <p className={styles.subtitle}>Start building habits that stick</p>
+          <h2 className={styles.title}>Start forging</h2>
+          <p className={styles.subtitle}>Create an account and build your first chain</p>
         </div>
-
         <form className={styles.form} onSubmit={handleSubmit} noValidate>
-          {error && (
-            <div className={styles.errorBanner} role="alert">
-              {error}
-            </div>
-          )}
-
+          {error && <div className={styles.errorBanner} role="alert">{error}</div>}
           <div className={styles.field}>
-            <label className={styles.label} htmlFor="name">Display name</label>
-            <input
-              id="name"
-              className={styles.input}
-              type="text"
-              name="name"
-              value={form.name}
-              onChange={handleChange}
-              placeholder="Your name"
-              autoComplete="name"
-              autoFocus
-            />
+            <label className={styles.label} htmlFor="name">Name</label>
+            <input id="name" className={styles.input} type="text" name="name"
+              value={form.name} onChange={handleChange} placeholder="Your name"
+              autoComplete="name" autoFocus />
           </div>
-
           <div className={styles.field}>
             <label className={styles.label} htmlFor="email">Email</label>
-            <input
-              id="email"
-              className={styles.input}
-              type="email"
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              placeholder="you@example.com"
-              autoComplete="email"
-            />
+            <input id="email" className={styles.input} type="email" name="email"
+              value={form.email} onChange={handleChange} placeholder="you@example.com"
+              autoComplete="email" />
           </div>
-
           <div className={styles.field}>
             <label className={styles.label} htmlFor="password">
-              Password
-              <span className={styles.labelHint}>min 6 characters</span>
+              Password <span style={{ color: 'var(--text-dim)', fontWeight: 400 }}>(min 6 characters)</span>
             </label>
-            <input
-              id="password"
-              className={styles.input}
-              type="password"
-              name="password"
-              value={form.password}
-              onChange={handleChange}
-              placeholder="••••••••"
-              autoComplete="new-password"
-            />
+            <input id="password" className={styles.input} type="password" name="password"
+              value={form.password} onChange={handleChange} placeholder="••••••••"
+              autoComplete="new-password" />
           </div>
-
-          <button
-            type="submit"
-            className={styles.submitBtn}
-            disabled={loading}
-          >
+          <button type="submit" className={styles.submitBtn} disabled={loading}>
             {loading ? 'Creating account…' : 'Create account'}
           </button>
         </form>
-
-        <p className={styles.switchLink}>
-          Already have an account?{' '}
-          <Link to="/login">Sign in</Link>
-        </p>
+        <p className={styles.switchLink}>Already have an account? <Link to="/login">Sign in</Link></p>
       </div>
     </div>
   );
