@@ -18,7 +18,6 @@ function Navbar() {
           <span className={styles.brandName}>Chainforge</span>
         </NavLink>
 
-        {/* Desktop links */}
         <div className={styles.links}>
           <NavLink to="/" end className={({ isActive }) => `${styles.link} ${isActive ? styles.active : ''}`}>Today</NavLink>
           <NavLink to="/dashboard" className={({ isActive }) => `${styles.link} ${isActive ? styles.active : ''}`}>Dashboard</NavLink>
@@ -28,15 +27,13 @@ function Navbar() {
           <button className={styles.logoutBtn} onClick={handleLogout}>Sign out</button>
         </div>
 
-        {/* Mobile hamburger */}
-        <button className={styles.hamburger} onClick={() => setMenuOpen(o => !o)} aria-label="Menu">
-          <span className={menuOpen ? styles.barOpen1 : styles.bar} />
-          <span className={menuOpen ? styles.barOpen2 : styles.bar} />
-          <span className={menuOpen ? styles.barOpen3 : styles.bar} />
+        <button className={styles.hamburger} onClick={() => setMenuOpen((o) => !o)} aria-label="Menu">
+          <span className={styles.bar} />
+          <span className={styles.bar} />
+          <span className={styles.bar} />
         </button>
       </div>
 
-      {/* Mobile menu */}
       {menuOpen && (
         <div className={styles.mobileMenu} onClick={() => setMenuOpen(false)}>
           <NavLink to="/" end className={styles.mobileLink}>Today</NavLink>
@@ -48,4 +45,5 @@ function Navbar() {
     </nav>
   );
 }
+
 export default Navbar;
