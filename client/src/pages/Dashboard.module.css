@@ -1,0 +1,14 @@
+.page { animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.header { margin-bottom: 2rem; }
+.title { font-size: 26px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 4px; }
+.subtitle { font-size: 14px; color: var(--text-muted); }
+.statGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 1.25rem; }
+@media (min-width: 520px) { .statGrid { grid-template-columns: repeat(4, 1fr); } }
+.statCard { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+.statLabel { font-size: 12px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+.statValue { font-size: 26px; font-weight: 700; letter-spacing: -0.03em; font-family: var(--mono); margin-bottom: 4px; }
+.statSub { font-size: 12px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.section { margin-top: 1.25rem; }
+.error { padding: 1rem; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); border-radius: 8px; color: #fca5a5; font-size: 14px; }
+.empty { text-align: center; padding: 3rem 1rem; font-size: 14px; color: var(--text-muted); }

@@ -1,5 +1,6 @@
 import React from 'react';
 import styles from './LoadingSpinner.module.css';
+
 function LoadingSpinner({ text = 'Loading…' }) {
   return (
     <div className={styles.wrap}>
@@ -8,3 +9,5 @@ function LoadingSpinner({ text = 'Loading…' }) {
     </div>
   );
 }
+
+export default LoadingSpinner;
