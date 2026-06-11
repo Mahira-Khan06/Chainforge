@@ -27,3 +27,5 @@ function TopHabits({ habits }) {
     </div>
   );
 }
+
+export default TopHabits;
