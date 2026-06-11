@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { getHabits, createHabit, updateHabit, deleteHabit } from '../api/habits';
-import { getToday, logCompletion, removeCompletion } from '../api/completions';
+import { getToday, logCompletion, removeCompletion } from '../api/completion';
 
 function useHabits() {
   const [habits, setHabits] = useState([]);
