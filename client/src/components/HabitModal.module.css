@@ -1,0 +1,32 @@
+.backdrop {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; z-index: 200; padding: 1rem;
+  animation: fadeIn 0.15s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal {
+  width: 100%; max-width: 440px; background: var(--bg-card); border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); animation: slideUp 0.2s ease;
+}
+@keyframes slideUp { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modalHeader { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 1.5rem 0; }
+.modalTitle { font-size: 17px; font-weight: 600; }
+.closeBtn { width: 30px; height: 30px; border-radius: 6px; border: none; background: transparent; color: var(--text-muted); display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+.closeBtn:hover { background: var(--bg-hover); color: var(--text); }
+.form { padding: 1.25rem 1.5rem 1.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+.error { padding: 10px 14px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); border-radius: 8px; font-size: 13px; color: #fca5a5; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.label { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+.input { padding: 10px 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 15px; outline: none; transition: border 0.15s; }
+.input:focus { border-color: var(--accent); }
+.input::placeholder { color: var(--text-dim); }
+.emojiGrid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.emojiBtn { aspect-ratio: 1; font-size: 20px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; transition: all 0.12s; display: flex; align-items: center; justify-content: center; }
+.emojiBtn:hover { background: var(--bg-hover); transform: scale(1.1); }
+.emojiSelected { background: var(--accent-dim) !important; border-color: var(--accent) !important; }
+.actions { display: flex; gap: 10px; justify-content: flex-end; }
+.cancelBtn { padding: 9px 18px; background: transparent; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--text-muted); transition: all 0.15s; }
+.cancelBtn:hover { border-color: var(--border-light); color: var(--text); }
+.saveBtn { padding: 9px 18px; background: var(--accent); border: none; border-radius: 8px; font-size: 14px; font-weight: 600; color: white; transition: all 0.15s; }
+.saveBtn:hover:not(:disabled) { background: var(--accent-hover); }
+.saveBtn:disabled { opacity: 0.6; cursor: not-allowed; }
