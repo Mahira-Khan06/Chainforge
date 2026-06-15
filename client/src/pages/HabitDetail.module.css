@@ -1,0 +1,45 @@
+.page { animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.backBtn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; background: transparent; border: 1px solid var(--border);
+  border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--text-muted);
+  transition: all 0.15s; margin-bottom: 1.75rem;
+}
+.backBtn:hover { border-color: var(--border-light); color: var(--text); }
+
+.header {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 2rem;
+}
+.emoji { font-size: 48px; line-height: 1; flex-shrink: 0; }
+.name { font-size: 24px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 4px; }
+.since { font-size: 13px; color: var(--text-muted); font-family: var(--mono); }
+
+.statGrid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 2rem;
+}
+@media (max-width: 480px) { .statGrid { grid-template-columns: 1fr; } }
+
+.statCard {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.25rem;
+}
+.statLabel {
+  font-size: 12px; font-weight: 500; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;
+}
+.statValue {
+  font-size: 32px; font-weight: 700; letter-spacing: -0.03em; font-family: var(--mono);
+}
+.statUnit { font-size: 18px; font-weight: 400; color: var(--text-muted); margin-left: 2px; }
+
+.heatmapSection { }
+.sectionTitle {
+  font-size: 15px; font-weight: 600; margin-bottom: 1rem; color: var(--text);
+}
+
+.error {
+  padding: 1rem; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2);
+  border-radius: 8px; color: #fca5a5; font-size: 14px;
+}
