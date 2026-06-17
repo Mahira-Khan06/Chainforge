@@ -1,0 +1,65 @@
+.page { animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.header { margin-bottom: 2rem; }
+.title { font-size: 26px; font-weight: 700; letter-spacing: -0.03em; }
+
+.card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem;
+}
+
+.avatarRow { display: flex; align-items: center; gap: 1.25rem; }
+.avatar {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--accent-dim); color: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; font-weight: 700; flex-shrink: 0;
+}
+.userInfo { min-width: 0; }
+.userName { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 2px; }
+.userEmail { font-size: 13px; color: var(--text-muted); margin-bottom: 2px; }
+.userJoined { font-size: 12px; color: var(--text-dim); font-family: var(--mono); }
+
+.cardHeader { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.cardTitle { font-size: 14px; font-weight: 600; color: var(--text); }
+.editBtn {
+  padding: 5px 12px; background: transparent; border: 1px solid var(--border);
+  border-radius: 6px; font-size: 13px; font-weight: 500; color: var(--text-muted);
+  transition: all 0.15s;
+}
+.editBtn:hover { border-color: var(--border-light); color: var(--text); }
+
+.editForm { display: flex; flex-direction: column; gap: 12px; }
+.error { padding: 8px 12px; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); border-radius: 7px; font-size: 13px; color: #fca5a5; }
+.input {
+  padding: 9px 14px; background: var(--bg); border: 1px solid var(--border);
+  border-radius: 8px; color: var(--text); font-size: 15px; outline: none; transition: border 0.15s;
+}
+.input:focus { border-color: var(--accent); }
+.editActions { display: flex; gap: 8px; justify-content: flex-end; }
+.cancelBtn {
+  padding: 8px 16px; background: transparent; border: 1px solid var(--border);
+  border-radius: 7px; font-size: 13px; font-weight: 500; color: var(--text-muted); transition: all 0.15s;
+}
+.cancelBtn:hover { color: var(--text); border-color: var(--border-light); }
+.saveBtn {
+  padding: 8px 16px; background: var(--accent); border: none;
+  border-radius: 7px; font-size: 13px; font-weight: 600; color: white; transition: all 0.15s;
+}
+.saveBtn:hover:not(:disabled) { background: var(--accent-hover); }
+.saveBtn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.nameDisplay { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; color: var(--text); }
+.successBadge { font-size: 12px; color: var(--success); font-family: var(--mono); }
+
+.statGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+@media (max-width: 480px) { .statGrid { grid-template-columns: 1fr; } }
+.statItem { text-align: center; }
+.statValue { font-size: 24px; font-weight: 700; font-family: var(--mono); letter-spacing: -0.02em; margin-bottom: 4px; }
+.statLabel { font-size: 12px; color: var(--text-muted); }
+
+.accountRow { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.accountRow:last-child { border-bottom: none; }
+.accountLabel { font-size: 13px; color: var(--text-muted); }
+.accountValue { font-size: 13px; color: var(--text); font-family: var(--mono); }
