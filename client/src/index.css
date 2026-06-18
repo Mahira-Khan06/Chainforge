@@ -92,3 +92,9 @@ ul, ol { list-style: none; }
   background: var(--accent-dim);
   color: var(--text);
 }
+
+@media (max-width: 600px) {
+  .app-main {
+    padding: calc(var(--nav-h) + 1.5rem) 1rem 4rem;
+  }
+}
