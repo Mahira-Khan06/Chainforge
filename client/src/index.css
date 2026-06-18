@@ -98,3 +98,21 @@ ul, ol { list-style: none; }
     padding: calc(var(--nav-h) + 1.5rem) 1rem 4rem;
   }
 }
+
+[data-theme='light'] {
+  --bg: #f8f8f7;
+  --bg-card: #ffffff;
+  --bg-hover: #f0f0ef;
+  --border: #e5e5e3;
+  --border-light: #d4d4d2;
+  --text: #1a1a1a;
+  --text-muted: #666666;
+  --text-dim: #aaaaaa;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme='light'] .nav {
+  background: rgba(248, 248, 247, 0.9);
+}
