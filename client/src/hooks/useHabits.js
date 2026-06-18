@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { getHabits, createHabit, updateHabit, deleteHabit } from '../api/habits';
-import { getToday, logCompletion, removeCompletion } from '../api/completion';
+import { getToday, logCompletion, removeCompletion } from '../api/completions';
 
 function useHabits() {
   const [habits, setHabits] = useState([]);
@@ -16,7 +16,11 @@ function useHabits() {
       setHabits(habitsData);
       setCompletedIds(todayData.completedIds);
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to load habits');
+      // 401 is handled by the axios interceptor (auto-redirect to /login)
+      // Only show error for other failures
+      if (err.response?.status !== 401) {
+        setError(err.response?.data?.message || 'Failed to load habits. Please try again.');
+      }
     } finally {
       setLoading(false);
     }
@@ -32,7 +36,7 @@ function useHabits() {
 
   const editHabit = useCallback(async (id, fields) => {
     const updated = await updateHabit(id, fields);
-    setHabits((prev) => prev.map((h) => h._id === id ? { ...h, ...updated } : h));
+    setHabits((prev) => prev.map((h) => (h._id === id ? { ...h, ...updated } : h)));
     return updated;
   }, []);
 
@@ -44,18 +48,40 @@ function useHabits() {
 
   const toggleCompletion = useCallback(async (habitId) => {
     const isCompleted = completedIds.includes(habitId);
+
+    // Optimistic update — change UI immediately
     if (isCompleted) {
       setCompletedIds((prev) => prev.filter((id) => id !== habitId));
-      try { await removeCompletion(habitId); }
-      catch { setCompletedIds((prev) => [...prev, habitId]); }
+      try {
+        await removeCompletion(habitId);
+      } catch {
+        // Rollback on failure
+        setCompletedIds((prev) => [...prev, habitId]);
+      }
     } else {
       setCompletedIds((prev) => [...prev, habitId]);
-      try { await logCompletion(habitId); }
-      catch { setCompletedIds((prev) => prev.filter((id) => id !== habitId)); }
+      try {
+        await logCompletion(habitId);
+      } catch (err) {
+        // Rollback on failure (409 = already logged, safe to ignore)
+        if (err.response?.status !== 409) {
+          setCompletedIds((prev) => prev.filter((id) => id !== habitId));
+        }
+      }
     }
   }, [completedIds]);
 
-  return { habits, completedIds, loading, error, fetchAll, addHabit, editHabit, removeHabit, toggleCompletion };
+  return {
+    habits,
+    completedIds,
+    loading,
+    error,
+    fetchAll,
+    addHabit,
+    editHabit,
+    removeHabit,
+    toggleCompletion,
+  };
 }
 
 export default useHabits;
