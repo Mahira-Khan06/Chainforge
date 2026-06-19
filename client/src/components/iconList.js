@@ -5,7 +5,6 @@ import {
   faPills, faPaintbrush, faMusic, faSeedling, faGraduationCap, faPhone,
 } from '@fortawesome/free-solid-svg-icons';
 
-// Central registry — icon name (string, stored in DB) → FontAwesome icon object
 export const ICON_MAP = {
   bolt: faBolt,
   book: faBook,
@@ -35,5 +34,4 @@ export const ICON_MAP = {
 
 export const ICON_OPTIONS = Object.keys(ICON_MAP);
 
-// Fallback for old habits that still have an emoji string in the emoji field
 export const getIcon = (key) => ICON_MAP[key] || faBolt;
