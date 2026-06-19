@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import HabitIcon from './HabitIcon';
 import styles from './TopHabits.module.css';
 
 function TopHabits({ habits }) {
@@ -15,7 +16,9 @@ function TopHabits({ habits }) {
         {sorted.map((habit, i) => (
           <div key={habit._id} className={styles.row} onClick={() => navigate(`/habit/${habit._id}`)}>
             <span className={styles.rank}>{i + 1}</span>
-            <span className={styles.emoji}>{habit.emoji}</span>
+            <span className={styles.emoji}>
+              <HabitIcon icon={habit.emoji} size={16} />
+            </span>
             <span className={styles.name}>{habit.name}</span>
             <div className={styles.streakBadge}>
               <span>🔥</span>

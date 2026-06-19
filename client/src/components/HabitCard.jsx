@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import HabitIcon from './HabitIcon';
 import styles from './HabitCard.module.css';
 
 function HabitCard({ habit, completed, onToggle, onEdit, onDelete }) {
@@ -31,7 +32,9 @@ function HabitCard({ habit, completed, onToggle, onEdit, onDelete }) {
         </button>
         <div className={styles.info}>
           <div className={styles.name}>
-            <span className={styles.emoji}>{habit.emoji}</span>
+            <span className={styles.emoji}>
+              <HabitIcon icon={habit.emoji} size={18} />
+            </span>
             <span className={completed ? styles.nameTextDone : styles.nameText}>{habit.name}</span>
           </div>
           {habit.currentStreak > 0 && (

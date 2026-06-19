@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { getHistory } from '../api/completions';
 import CalendarHeatmap from '../components/CalendarHeatmap';
 import LoadingSpinner from '../components/LoadingSpinner';
+import HabitIcon from '../components/HabitIcon';
 import styles from './HabitDetail.module.css';
 
 function HabitDetail() {
@@ -49,7 +50,9 @@ function HabitDetail() {
 
       {/* Header */}
       <div className={styles.header}>
-        <span className={styles.emoji}>{habit.emoji}</span>
+        <span className={styles.emoji}>
+          <HabitIcon icon={habit.emoji} size={40} color="var(--accent)" />
+        </span>
         <div>
           <h1 className={styles.name}>{habit.name}</h1>
           <p className={styles.since}>Tracking since {firstDate}</p>
