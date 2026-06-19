@@ -42,7 +42,7 @@ function Register() {
     <div className={styles.authPage}>
       <div className={styles.authCard}>
         <div className={styles.brand}>
-          <span className={styles.brandIcon}>🔗</span>
+          <span className={styles.brandIcon}></span>
           <span className={styles.brandName}>Chainforge</span>
         </div>
         <div className={styles.header}>

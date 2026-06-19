@@ -16,7 +16,7 @@ function Navbar() {
     <nav className={styles.nav}>
       <div className={styles.inner}>
         <NavLink to="/" className={styles.brand}>
-          <span className={styles.brandIcon}>🔗</span>
+          <span className={styles.brandIcon}></span>
           <span className={styles.brandName}>Chainforge</span>
         </NavLink>
 

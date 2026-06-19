@@ -98,38 +98,46 @@ ul, ol { list-style: none; }
     padding: calc(var(--nav-h) + 1.5rem) 1rem 4rem;
   }
 }
-/* Light mode (pastel) */
+
 [data-theme='light'] {
-  --bg: #ced1d5;
-  --bg-card: #95aeaf;
-  --bg-hover: #b6c7f0;
-  --border: #223278;
-  --border-light: #12245f;
-  --text: #272320;
-  --text-muted: #8a7e77;
-  --text-dim: #c4b9ae;
+  /* Backgrounds */
+  --bg: #F7F1E6;         /* Oat Milk */
+  --bg-card: #ECE4DB;    /* Porcelain Blush */
+  --bg-hover: #CFC8BE;   /* Warm Parchment */
 
-  --accent: #3c3c5c;
-  --accent-dim: rgba(244, 162, 97, 0.18);
-  --accent-hover: #7d7bf1;
+  /* Borders */
+  --border: #B8AB9C;       /* Stone Linen */
+  --border-light: #C4A69B; /* Rosewood Dust */
 
-  --success: #8fb996;
-  --success-dim: rgba(143, 185, 150, 0.2);
-  --danger: #e88e8e;
-  --danger-dim: rgba(232, 142, 142, 0.15);
-  --warning: #f2727b;
+  /* Text */
+  --text: #2F2926;       /* Deep Roast Dark Text */
+  --text-muted: #6E645E; /* Warm Muted Grey */
+  --text-dim: #9E928A;   /* Light Clay Line Variant */
 
-  --shadow: 0 1px 3px rgba(180, 150, 120, 0.12);
-  --shadow-md: 0 4px 16px rgba(180, 150, 120, 0.14);
-  --shadow-lg: 0 8px 32px rgba(180, 150, 120, 0.18);
+  /* Brand */
+  --accent: #C26D53;     /* Canyon Clay */
+  --accent-dim: rgba(194, 109, 83, 0.15);
+  --accent-hover: #E8C5C0; /* Peony Blush */
+
+  /* Semantic */
+  --success: #A3AE9A;     /* Eucalyptus Mist */
+  --success-dim: rgba(163, 174, 154, 0.18);
+  --danger: #D36B6B;      /* Soft Terracotta Red */
+  --danger-dim: rgba(211, 107, 107, 0.12);
+  --warning: #E29B67;     /* Soft Ochre Dust */
+
+  /* Shadow */
+  --shadow: 0 1px 3px rgba(47, 41, 38, 0.06);
+  --shadow-md: 0 4px 16px rgba(47, 41, 38, 0.08);
+  --shadow-lg: 0 8px 32px rgba(47, 41, 38, 0.12);
 }
 
 [data-theme='light'] body {
   background-image:
-    radial-gradient(ellipse at 10% 0%, rgba(244, 162, 97, 0.06) 0%, transparent 50%),
-    radial-gradient(ellipse at 90% 30%, rgba(168, 213, 186, 0.08) 0%, transparent 50%);
+    radial-gradient(ellipse at 10% 0%, rgba(194, 109, 83, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 30%, rgba(163, 174, 154, 0.05) 0%, transparent 50%);
 }
 
 [data-theme='light'] .nav {
-  background: rgba(250, 246, 242, 0.88);
+  background: rgba(247, 241, 230, 0.88);
 }
