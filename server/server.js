@@ -10,7 +10,8 @@ const completionRoutes = require('./routes/completions');
 const app = express();
 
 app.use(cors({
-  origin: 'http://localhost:3000',
+  origin: ['http://localhost:3000',
+  'https://chainforge-five.vercel.app'],
   credentials: true,
 }));
 app.use(express.json());
