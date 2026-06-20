@@ -4,32 +4,58 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
 
+    <!-- Light Mode Favicon -->
     <link
       rel="icon"
       type="image/png"
-      href="/lighticon.png"
+      href="%PUBLIC_URL%/lighticon.png"
       media="(prefers-color-scheme: light)"
     />
 
+    <!-- Dark Mode Favicon -->
     <link
       rel="icon"
       type="image/png"
-      href="/darkicon.png"
+      href="%PUBLIC_URL%/darkicon.png"
       media="(prefers-color-scheme: dark)"
     />
 
-    <link rel="icon" type="image/png" href="/darkicon.png" />
+    <!-- Fallback Favicon -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="%PUBLIC_URL%/darkicon.png"
+    />
 
+    <!-- Mobile Theme Color -->
+    <meta name="theme-color" content="#ff7a1a" />
+
+    <!-- Description -->
     <meta
       name="description"
       content="Build habits. Watch your chains grow. Don't break them."
     />
 
-    <meta name="theme-color" content="#ff7a1a" />
+    <!-- iOS Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Chainforge" />
+
+    <!-- App Icons -->
+    <link
+      rel="apple-touch-icon"
+      href="%PUBLIC_URL%/lighticon.png"
+    />
 
     <title>Chainforge</title>
 
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
