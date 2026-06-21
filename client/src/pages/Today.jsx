@@ -41,7 +41,7 @@ function Today() {
         <div>
           <p className={styles.date}>{todayLabel}</p>
           <h1 className={styles.greeting}>
-            {completionRate === 100 && habits.length > 0 ? '🎉 All done!' : `Hey, ${user?.name?.split(' ')[0]}`}
+            {completionRate === 100 && habits.length > 0 ? ' All doneee!!!' : `Hey, ${user?.name?.split(' ')[0]}`}
           </h1>
         </div>
         <button className={styles.addBtn} onClick={() => setModalOpen(true)}>
