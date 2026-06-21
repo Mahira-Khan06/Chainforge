@@ -130,3 +130,10 @@
   background: rgba(239, 68, 68, 0.1) !important; 
   color: var(--danger) !important; 
 }
+
+.streakIcon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+}

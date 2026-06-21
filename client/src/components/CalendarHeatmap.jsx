@@ -10,12 +10,10 @@ const MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct'
 function CalendarHeatmap({ dates }) {
   const completedSet = useMemo(() => new Set(dates), [dates]);
 
-  // Build the grid: array of weeks, each week is 7 days (Sun→Sat)
   const grid = useMemo(() => {
     const today = new Date();
     today.setHours(12, 0, 0, 0);
 
-    // Roll back to the most recent Saturday so the grid ends cleanly
     const endDate = new Date(today);
     endDate.setDate(endDate.getDate() + (6 - endDate.getDay()));
 
